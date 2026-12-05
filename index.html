@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0718">
-  <title>MyFinance Tracker</title>
+  <title>MyFinance Pride Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -146,13 +146,16 @@
     .dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
     .hint{font-size:.72rem;color:var(--grn);font-weight:800;margin-top:.35rem;min-height:1rem}
     .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:.3rem;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-    .seg-b{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.78rem;font-weight:800;padding:.7rem .2rem;cursor:pointer;border-radius:12px;transition:color .3s;display:flex;align-items:center;justify-content:center;gap:.4rem}
-    .seg-b.on{color:#fff}
+    .seg-b,.rseg-b{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.78rem;font-weight:800;padding:.7rem .2rem;cursor:pointer;border-radius:12px;transition:color .3s;display:flex;align-items:center;justify-content:center;gap:.4rem}
+    .seg-b.on,.rseg-b.on{color:#fff}
+    .seg.two{grid-template-columns:repeat(2,1fr)}
+    .seg.two .seg-thumb{width:calc((100% - .6rem)/2)}
     .seg-thumb{position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc((100% - .6rem)/3);border-radius:12px;transition:transform .5s cubic-bezier(.2,1.1,.3,1),background .4s,box-shadow .4s}
     .chk{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;font-size:.78rem;color:var(--mut);position:relative}
     .chk input{position:absolute;opacity:0;pointer-events:none}
     .chk .box{width:1.4rem;height:1.4rem;flex:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:.7rem;color:transparent;transition:.35s cubic-bezier(.2,1.4,.4,1);background:rgba(255,255,255,.05)}
     .chk input:checked+.box{background:linear-gradient(135deg,var(--pnk),var(--pur));border-color:transparent;color:#fff;transform:scale(1.12) rotate(-6deg);box-shadow:0 6px 16px -4px rgba(166,107,255,.8)}
+    .chk input:focus-visible+.box{box-shadow:0 0 0 4px rgba(255,107,214,.3)}
     .set-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1rem;border-radius:16px;background:rgba(255,255,255,.045);cursor:pointer;transition:background .25s}
     .set-row:hover{background:rgba(255,255,255,.09)}
     .sw{position:relative;display:inline-block;width:3rem;height:1.7rem;flex:none}
@@ -266,6 +269,17 @@
     .flag i{flex:1}
     .flag:nth-child(2){animation-delay:-1s}.flag:nth-child(3){animation-delay:-2s}
     @keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-4deg) scaleX(.96)}}
+    .stat{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:transform .3s,background .3s}
+    .stat:hover{transform:translateY(-3px);background:rgba(255,255,255,.11)}
+    .stat .ic{width:2.5rem;height:2.5rem;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}
+    .stat .k{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+    .stat .v{font-weight:800;font-size:1rem;font-family:'Outfit'}
+    .stat .s{font-size:.68rem;color:var(--mut)}
+    .scroll-x{overflow-x:auto}
+    .tbl tfoot td{background:rgba(166,107,255,.18);font-weight:800}
+    .neg{color:#ff8fa3}
+    .rp-opt{align-items:center;padding:.65rem .85rem;border-radius:14px;background:rgba(255,255,255,.045);transition:background .25s}
+    .rp-opt:hover{background:rgba(255,255,255,.09)}
 
     /* ===== Desktop: sidebar ringkas ===== */
     @media(min-width:1024px){
@@ -311,13 +325,6 @@
     }
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="MyFinance">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 
 <body>
@@ -395,6 +402,7 @@
             <p class="text-xs uppercase font-extrabold tracking-[.2em] mut mt-3"><i class="fa-solid fa-star mr-1" style="color:var(--yel)"></i> Total Saldo Keseluruhan</p>
             <h2 id="total-all-balance" class="hero-num text-4xl sm:text-6xl mt-2">Rp 0</h2>
             <div class="flex flex-wrap gap-2 mt-4">
+              <button class="btn btn-rb" onclick="go('catat')"><i class="fa-solid fa-plus"></i> Catat Transaksi</button>
               <button class="btn btn-glass" onclick="go('laporan')"><i class="fa-solid fa-chart-pie"></i> Lihat Laporan</button>
             </div>
           </div>
@@ -428,7 +436,7 @@
             <div class="flex justify-between items-center"><span class="font-extrabold">BCA</span><span class="tag">Swasta</span></div>
             <p data-bal="BCA" class="text-2xl font-extrabold f-head mt-3">Rp 0</p></div>
           <div class="glass bank tilt reveal" style="--c1:#ff4d6d;--c2:#ff9f43;--d:5"><span class="bar"></span>
-            <div class="flex justify-between items-center"><span class="font-extrabold">Cash</span><span class="tag" style="color:#2a1700">E-Wallet</span></div>
+            <div class="flex justify-between items-center"><span class="font-extrabold">Cash</span><span class="tag" style="color:#2a1700">Cash</span></div>
             <p data-bal="Cash" class="text-2xl font-extrabold f-head mt-3">Rp 0</p></div>
         </div>
 
@@ -499,6 +507,7 @@
               <div class="rec"><span class="dot" style="background:#ff9f43;color:#ff9f43"></span><span class="flex-1 font-bold">Seabank</span><b data-bal="Seabank">Rp 0</b></div>
               <div class="rec"><span class="dot" style="background:#4da8ff;color:#4da8ff"></span><span class="flex-1 font-bold">BRI</span><b data-bal="BRI">Rp 0</b></div>
               <div class="rec"><span class="dot" style="background:#a66bff;color:#a66bff"></span><span class="flex-1 font-bold">BCA</span><b data-bal="BCA">Rp 0</b></div>
+              <div class="rec"><span class="dot" style="background:#2ee59d;color:#2ee59d"></span><span class="flex-1 font-bold">Cash</span><b data-bal="Cash">Rp 0</b></div>
             </div>
             <p class="text-xs mut mt-4">Saldo diperbarui otomatis setiap kali transaksi tersimpan.</p>
           </div>
@@ -553,11 +562,27 @@
 
       <!-- ===== VIEW: Laporan ===== -->
       <section id="view-laporan" class="view space-y-5">
+        <div class="glass rb-border reveal p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="sec-ic" style="background:linear-gradient(135deg,var(--pur),var(--pnk))"><i class="fa-solid fa-file-lines"></i></span>
+            <div>
+              <h2 class="f-head font-extrabold text-lg">Laporan Lengkap</h2>
+              <p class="text-sm mut mt-1">Unduh laporan detail: ringkasan &amp; statistik, saldo per rekening, kategori, rekap harian/bulanan, detail transaksi dengan saldo berjalan, dan target tabungan.</p>
+            </div>
+          </div>
+          <div class="flex gap-2 flex-none">
+            <button class="btn btn-red" onclick="openReport('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            <button class="btn btn-green" onclick="openReport('xlsx')"><i class="fa-solid fa-file-excel"></i> Excel</button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="chip reveal"><span class="ic" style="background:linear-gradient(135deg,var(--grn),var(--blu))"><i class="fa-solid fa-arrow-down"></i></span><div><span class="block text-[11px] mut font-bold">Pemasukan</span><span data-sum="in" class="font-extrabold text-lg amt-in">Rp 0</span></div></div>
           <div class="chip reveal" style="--d:1"><span class="ic" style="background:linear-gradient(135deg,var(--red),var(--pnk))"><i class="fa-solid fa-arrow-up"></i></span><div><span class="block text-[11px] mut font-bold">Pengeluaran</span><span data-sum="out" class="font-extrabold text-lg amt-out">Rp 0</span></div></div>
           <div class="chip reveal" style="--d:2"><span class="ic" style="background:linear-gradient(135deg,var(--pur),var(--pnk))"><i class="fa-solid fa-scale-balanced"></i></span><div><span class="block text-[11px] mut font-bold">Selisih</span><span data-sum="net" class="font-extrabold text-lg amt-in">Rp 0</span></div></div>
         </div>
+
+        <div id="statGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
 
         <div class="glass reveal p-5 sm:p-6">
           <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
@@ -587,6 +612,17 @@
               </div>
             </div>
             <div id="catRank"></div>
+          </div>
+        </div>
+
+        <div class="glass reveal p-5 sm:p-6">
+          <h2 class="sec-t mb-4"><span class="sec-ic" style="background:linear-gradient(135deg,var(--grn),var(--blu))"><i class="fa-solid fa-building-columns"></i></span> Ringkasan per Rekening</h2>
+          <div class="scroll-x">
+            <table class="tbl" style="min-width:680px">
+              <thead><tr><th>Rekening</th><th style="text-align:right">Saldo Awal</th><th style="text-align:right">Pemasukan</th><th style="text-align:right">Pengeluaran</th><th style="text-align:right">Transfer Masuk</th><th style="text-align:right">Transfer Keluar</th><th style="text-align:right">Saldo Akhir</th></tr></thead>
+              <tbody id="bankSumBody"></tbody>
+              <tfoot id="bankSumFoot"></tfoot>
+            </table>
           </div>
         </div>
       </section>
@@ -709,6 +745,63 @@
       <div class="flex gap-2 mt-6">
         <button id="cf-cancel" class="btn btn-glass flex-1">Batal</button>
         <button id="cf-ok" class="btn btn-red flex-1">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Laporan -->
+  <div id="reportModal" class="modal">
+    <div class="modal-card glass rb-border" style="max-width:36rem">
+      <div class="flex items-start gap-3 mb-5">
+        <span class="m-ic" style="background:linear-gradient(135deg,var(--pur),var(--pnk));color:var(--pur)"><i class="fa-solid fa-file-lines" style="color:#fff"></i></span>
+        <div class="flex-1"><h3 class="font-extrabold text-xl">Buat Laporan Detail</h3><p class="text-xs mut mt-1">Pilih format, periode, dan isi laporan.</p></div>
+        <button type="button" class="ibtn" onclick="closeReport()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="lbl">Format</label>
+          <div class="seg two"><span class="seg-thumb" id="rpThumb"></span>
+            <button type="button" class="rseg-b" data-v="pdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            <button type="button" class="rseg-b" data-v="xlsx"><i class="fa-solid fa-file-excel"></i> Excel</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Rentang Tanggal (opsional)</label>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="text" id="rp-from" data-picker="date" data-clear="1" data-ph="Dari tanggal" onchange="updateRpPeriod()">
+            <input type="text" id="rp-to" data-picker="date" data-clear="1" data-ph="Sampai tanggal" onchange="updateRpPeriod()">
+          </div>
+          <p class="text-xs mut mt-2">Periode laporan: <b id="rp-period" style="color:var(--pnk)">-</b><br>Kosongkan tanggal untuk mengikuti filter periode di bagian atas.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="lbl">Rekening</label>
+            <select id="rp-bank"><option value="ALL">Semua Rekening</option><option value="Bank Jatim">Bank Jatim</option><option value="Seabank">Seabank</option><option value="BRI">BRI</option><option value="BCA">BCA</option><option value="Cash">Cash</option></select>
+          </div>
+          <div id="rp-orient-wrap"><label class="lbl">Orientasi Kertas</label>
+            <select id="rp-orient"><option value="landscape">Landscape (disarankan)</option><option value="portrait">Portrait</option></select>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Isi Laporan</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="chk rp-opt"><input type="checkbox" id="rp-s-ringkasan" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Ringkasan &amp; statistik</span></label>
+            <label class="chk rp-opt"><input type="checkbox" id="rp-s-saldo" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Saldo per rekening</span></label>
+            <label class="chk rp-opt"><input type="checkbox" id="rp-s-kategori" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Rincian per kategori</span></label>
+            <label class="chk rp-opt"><input type="checkbox" id="rp-s-harian" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Rekap harian</span></label>
+            <label class="chk rp-opt"><input type="checkbox" id="rp-s-bulanan" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Rekap bulanan</span></label>
+            <label class="chk rp-opt"><input type="checkbox" id="rp-s-detail" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Detail transaksi + saldo</span></label>
+            <label class="chk rp-opt"><input type="checkbox" id="rp-s-target" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Target tabungan</span></label>
+          </div>
+        </div>
+        <div><label class="lbl">Disusun oleh</label><input type="text" id="rp-name" class="field" placeholder="Nama penyusun laporan" autocomplete="off"></div>
+        <div id="rp-sign-wrap" class="space-y-3">
+          <div><label class="lbl">Kota (untuk tanda tangan, opsional)</label><input type="text" id="rp-city" class="field" placeholder="Contoh: Pati" autocomplete="off"></div>
+          <label class="chk rp-opt"><input type="checkbox" id="rp-sign" checked><span class="box"><i class="fa-solid fa-check"></i></span><span>Sertakan kolom tanda tangan di akhir laporan</span></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeReport()" class="btn btn-glass">Batal</button>
+          <button type="button" id="rpGo" class="btn btn-rb"><i class="fa-solid fa-file-arrow-down"></i> Buat Laporan</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1181,7 +1274,7 @@
     });
     document.addEventListener('click', e => { const b = e.target.closest('[data-act="del"]'); if (b) deleteTrx(b.dataset.id); });
 
-    function renderLaporan() { renderChart(); renderDonut(); }
+    function renderLaporan() { renderChart(); renderDonut(); renderLaporanDetail(); }
 
     function renderChart() {
       const selectedBank = $('chartFilterBank').value, dailyMap = {};
@@ -1391,44 +1484,516 @@
       } catch (err) { toast('Gagal menghapus target.', 'error'); }
     }
 
-    // ---------- Export ----------
-    function exportExcel() {
-      const filtered = getFilteredTransactions();
-      if (!filtered.length) return toast('Tidak ada data untuk diexport.', 'error');
-      const rows = filtered.map((t, index) => ({
-        'No': index + 1, 'Tanggal': t.tanggal, 'Jenis': t.jenis,
-        'Bank': t.jenis === 'Transfer' ? `${t.bank} -> ${t.bankTujuan}` : t.bank,
-        'Kategori': t.kategori, 'Keterangan': t.keterangan, 'Nominal (Rp)': t.nominal
-      }));
-      const ws = XLSX.utils.json_to_sheet(rows), wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Laporan Keuangan');
-      XLSX.writeFile(wb, `Laporan_Keuangan_${$('filterMonth').value || 'Semua'}.xlsx`);
-      toast('File Excel diunduh', 'success');
+    // ==========================================
+    // LAPORAN DETAIL (PDF & EXCEL)
+    // ==========================================
+    const rp = n => (n < 0 ? '-' : '') + 'Rp ' + Math.abs(Math.round(Number(n) || 0)).toLocaleString('id-ID');
+    const pctTxt = v => (v * 100).toFixed(1).replace('.', ',') + '%';
+    const dateOf = t => String(t.tanggal).slice(0, 10);
+    const toDate = s => new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+    const diffDays = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5) + 1;
+    const fmtLong = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : (s || '-'); };
+    const slug = s => String(s).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    const stampNow = () => { const d = new Date(); return `${fmtLong(ymd(d))}, ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+    function rangeBounds(o) {
+      if (o.from || o.to) return { start: o.from || null, end: o.to || null };
+      if (o.month) { const [y, m] = o.month.split('-').map(Number); return { start: `${o.month}-01`, end: `${o.month}-${pad(new Date(y, m, 0).getDate())}` }; }
+      return { start: null, end: null };
     }
-    function exportPDF() {
-      const filtered = getFilteredTransactions();
-      if (!filtered.length) return toast('Tidak ada data untuk diexport.', 'error');
-      const { jsPDF } = window.jspdf, doc = new jsPDF();
-      const periode = $('filterMonth').value || 'Semua Periode', bankFilter = $('filterBank').value;
-      doc.setFontSize(14); doc.text('Laporan Arus Kas Personal', 14, 15);
-      doc.setFontSize(10); doc.setTextColor(100);
-      doc.text(`Periode: ${periode} | Rekening: ${bankFilter}`, 14, 22);
-      const tableData = filtered.map((t, idx) => [
-        idx + 1, t.tanggal, t.jenis,
-        t.jenis === 'Transfer' ? `${t.bank} -> ${t.bankTujuan}` : t.bank,
-        t.kategori, t.keterangan, formatRupiah(t.nominal)
-      ]);
-      doc.autoTable({
-        startY: 28,
-        head: [['No', 'Tanggal', 'Jenis', 'Bank', 'Kategori', 'Keterangan', 'Nominal']],
-        body: tableData, theme: 'grid',
-        styles: { fontSize: 8, cellPadding: 2 },
-        headStyles: { fillColor: [118, 58, 190] },
-        columnStyles: { 6: { halign: 'right' } }
+    function periodText(o) {
+      if (o.from || o.to) return `${o.from ? fmtDate(o.from) : 'Awal'} s/d ${o.to ? fmtDate(o.to) : 'Sekarang'}`;
+      return o.month ? fmtMonth(o.month) : 'Semua Periode';
+    }
+
+    // Menghitung seluruh data laporan (dipakai PDF, Excel, dan tampilan layar)
+    function buildReport(o) {
+      const b = rangeBounds(o), bankSel = o.bank || 'ALL', today = ymd(new Date());
+      const all = (appData.transactions || []).map((t, i) => ({ ...t, _i: i, _d: dateOf(t), nominal: Number(t.nominal) || 0 }));
+      const periodAll = all.filter(t => (!b.start || t._d >= b.start) && (!b.end || t._d <= b.end));
+      const txs = periodAll.filter(t => bankSel === 'ALL' || t.bank === bankSel || t.bankTujuan === bankSel)
+        .sort((x, y) => x._d.localeCompare(y._d) || x._i - y._i);
+      const delta = (t, bk) => t.jenis === 'Pemasukan' ? (t.bank === bk ? t.nominal : 0)
+        : t.jenis === 'Pengeluaran' ? (t.bank === bk ? -t.nominal : 0)
+        : t.jenis === 'Transfer' ? (t.bank === bk ? -t.nominal : 0) + (t.bankTujuan === bk ? t.nominal : 0) : 0;
+
+      // Saldo per rekening
+      const banks = bankSel === 'ALL' ? BANKS : [bankSel];
+      const perBank = banks.map(bk => {
+        const before = b.start ? all.filter(t => t._d < b.start) : [];
+        const opening = ((appData.initialBalances || {})[bk] || 0) + before.reduce((s, t) => s + delta(t, bk), 0);
+        let masuk = 0, keluar = 0, tin = 0, tout = 0;
+        periodAll.forEach(t => {
+          if (t.jenis === 'Pemasukan' && t.bank === bk) masuk += t.nominal;
+          if (t.jenis === 'Pengeluaran' && t.bank === bk) keluar += t.nominal;
+          if (t.jenis === 'Transfer') { if (t.bank === bk) tout += t.nominal; if (t.bankTujuan === bk) tin += t.nominal; }
+        });
+        return { bank: bk, opening, masuk, keluar, tin, tout, closing: opening + masuk - keluar + tin - tout };
       });
-      doc.save(`Laporan_Keuangan_${periode}.pdf`);
-      toast('File PDF diunduh', 'success');
+      const sb = k => perBank.reduce((s, x) => s + x[k], 0);
+      const totals = { opening: sb('opening'), masuk: sb('masuk'), keluar: sb('keluar'), tin: sb('tin'), tout: sb('tout'), closing: sb('closing') };
+
+      // Ringkasan
+      let sIn = 0, sOut = 0, sTf = 0, cIn = 0, cOut = 0, cTf = 0, maxIn = null, maxOut = null;
+      txs.forEach(t => {
+        if (t.jenis === 'Pemasukan') { sIn += t.nominal; cIn++; if (!maxIn || t.nominal > maxIn.nominal) maxIn = t; }
+        else if (t.jenis === 'Pengeluaran') { sOut += t.nominal; cOut++; if (!maxOut || t.nominal > maxOut.nominal) maxOut = t; }
+        else if (t.jenis === 'Transfer') { sTf += t.nominal; cTf++; }
+      });
+
+      // Per kategori
+      const catMap = jenis => {
+        const m = {};
+        txs.filter(t => t.jenis === jenis).forEach(t => { const k = t.kategori || 'Lainnya'; const r = m[k] || (m[k] = { kat: k, n: 0, total: 0 }); r.n++; r.total += t.nominal; });
+        const rows = Object.values(m).sort((x, y) => y.total - x.total);
+        const total = rows.reduce((s, x) => s + x.total, 0);
+        rows.forEach(x => { x.pct = total ? x.total / total : 0; x.avg = x.n ? x.total / x.n : 0; });
+        return { rows, total };
+      };
+      const catOut = catMap('Pengeluaran'), catIn = catMap('Pemasukan');
+
+      // Rekap harian & bulanan
+      const dm = {};
+      txs.forEach(t => {
+        const r = dm[t._d] || (dm[t._d] = { d: t._d, n: 0, in: 0, out: 0, tf: 0 });
+        r.n++;
+        if (t.jenis === 'Pemasukan') r.in += t.nominal; else if (t.jenis === 'Pengeluaran') r.out += t.nominal; else r.tf += t.nominal;
+      });
+      const daily = Object.values(dm).sort((x, y) => x.d.localeCompare(y.d));
+      let cum = 0; daily.forEach(r => { cum += r.in - r.out; r.cum = cum; });
+      const mm = {};
+      daily.forEach(r => {
+        const k = r.d.slice(0, 7), m = mm[k] || (mm[k] = { m: k, n: 0, in: 0, out: 0, tf: 0 });
+        m.n += r.n; m.in += r.in; m.out += r.out; m.tf += r.tf;
+      });
+      const monthly = Object.values(mm).sort((x, y) => x.m.localeCompare(y.m));
+
+      // Statistik
+      let sd = b.start || (txs[0] && txs[0]._d), ed = b.end || (txs.length ? txs[txs.length - 1]._d : null);
+      if (ed && ed > today) ed = today;
+      const days = sd && ed && ed >= sd ? diffDays(sd, ed) : 1;
+      const worst = daily.slice().sort((x, y) => y.out - x.out)[0];
+      const stats = {
+        count: txs.length, cIn, cOut, cTf, days, activeDays: daily.length,
+        avgOutDay: sOut / days, avgInDay: sIn / days,
+        ratio: sIn > 0 ? (sIn - sOut) / sIn : null,
+        avgTrx: (cIn + cOut) ? (sIn + sOut) / (cIn + cOut) : 0,
+        maxIn, maxOut, worstDay: worst && worst.out > 0 ? worst : null, topCat: catOut.rows[0] || null
+      };
+
+      // Detail transaksi + saldo berjalan
+      let run = totals.opening;
+      const detail = txs.map((t, i) => {
+        const n = t.nominal; let masuk = 0, keluar = 0, tf = 0, dl = 0;
+        if (t.jenis === 'Pemasukan') { masuk = n; dl = n; }
+        else if (t.jenis === 'Pengeluaran') { keluar = n; dl = -n; }
+        else if (bankSel === 'ALL') tf = n;
+        else if (t.bankTujuan === bankSel) { masuk = n; dl = n; }
+        else { keluar = n; dl = -n; }
+        run += dl;
+        return {
+          no: i + 1, d: t._d, jenis: t.jenis,
+          bank: t.jenis === 'Transfer' ? `${t.bank} -> ${t.bankTujuan}` : t.bank,
+          kat: t.jenis === 'Transfer' ? 'Mutasi Saldo' : (t.kategori || '-'), ket: t.keterangan || '-',
+          masuk, keluar, tf, saldo: run
+        };
+      });
+
+      // Target tabungan
+      const targets = (appData.targets || []).map(t => {
+        const got = Number(t.terkumpul) || 0, tgt = Number(t.nominalTarget) || 0;
+        return { nama: t.namaTarget, bank: t.bankPenyimpan, got, tgt, sisa: Math.max(0, tgt - got), pct: tgt > 0 ? Math.min(1, got / tgt) : 0, tenggat: t.tenggatWaktu && t.tenggatWaktu !== '-' ? t.tenggatWaktu : null, done: tgt > 0 && got >= tgt };
+      });
+
+      return {
+        txs, perBank, totals, sum: { in: sIn, out: sOut, tf: sTf }, catOut, catIn, daily, monthly, stats, detail, targets,
+        periodText: periodText(o), bankLabel: bankSel === 'ALL' ? 'Semua Rekening' : bankSel
+      };
     }
+
+    // ---------- PDF ----------
+    function makePDF(o, R = buildReport(o)) {
+      const S = o.sections, { jsPDF } = window.jspdf, land = o.orientation !== 'portrait';
+      const doc = new jsPDF({ orientation: land ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
+      const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), M = 14, CW = PW - M * 2;
+      const RB = [[255, 77, 109], [255, 159, 67], [255, 217, 61], [46, 229, 157], [77, 168, 255], [166, 107, 255]];
+      const PAL = [[255, 77, 109], [255, 159, 67], [240, 190, 20], [46, 190, 130], [77, 168, 255], [166, 107, 255], [255, 107, 214], [90, 200, 230]];
+      const INK = [38, 28, 78], MUT = [110, 104, 140], PUR = [118, 58, 190], GRN = [22, 163, 110], RED = [220, 50, 90], BLU = [60, 130, 230];
+      const stamp = stampNow();
+      let y = 0;
+
+      const stripe = (yy, h) => RB.forEach((c, i) => { doc.setFillColor(...c); doc.rect(PW / 6 * i, yy, PW / 6 + .3, h, 'F'); });
+      const txt = (s, x, yy, size, style, color, opt) => { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor(...(color || INK)); doc.text(String(s), x, yy, opt); };
+      const ensure = h => { if (y + h > PH - 18) { doc.addPage(); y = 20; } };
+      const section = (letter, title, minH) => {
+        ensure(Math.max(26, minH || 0));
+        doc.setFillColor(...PUR); doc.roundedRect(M, y - 4.4, 1.6, 6.2, .8, .8, 'F');
+        txt(`${letter}. ${title}`, M + 4, y, 12, 'bold');
+        y += 5;
+      };
+      const note = s => { txt(s, M, y + 3, 9, 'italic', MUT); y += 10; };
+      const tbl = cfg => {
+        doc.autoTable({
+          startY: y, margin: { left: M, right: M, top: 18, bottom: 18 }, theme: 'grid', showFoot: 'lastPage',
+          styles: { fontSize: land ? 8 : 7.5, cellPadding: 1.8, textColor: INK, lineColor: [228, 223, 242], lineWidth: .1, overflow: 'linebreak', valign: 'middle' },
+          headStyles: { fillColor: PUR, textColor: 255, fontStyle: 'bold' },
+          footStyles: { fillColor: [236, 230, 255], textColor: INK, fontStyle: 'bold' },
+          alternateRowStyles: { fillColor: [249, 247, 255] },
+          ...cfg,
+          didParseCell: d => {
+            const right = cfg.right && cfg.right.includes(d.column.index);
+            if (right) {
+              d.cell.styles.halign = 'right';
+              if (d.section !== 'head' && /^-\d|^-Rp/.test(String(d.cell.text[0] || ''))) d.cell.styles.textColor = RED;
+            }
+            if (cfg.parse) cfg.parse(d);
+          }
+        });
+        y = doc.lastAutoTable.finalY + 8;
+      };
+
+      // ===== Kepala laporan =====
+      stripe(0, 3);
+      txt('LAPORAN KEUANGAN PRIBADI', M, 16, 19, 'bold');
+      txt('MyFinance Pride Tracker', M, 21.5, 9, 'normal', MUT);
+      txt('Dicetak: ' + stamp, PW - M, 16, 9, 'normal', MUT, { align: 'right' });
+      doc.setDrawColor(225, 220, 240); doc.setLineWidth(.2); doc.line(M, 25, PW - M, 25);
+      [['Periode', R.periodText], ['Rekening', R.bankLabel], ['Jumlah Transaksi', `${R.stats.count} transaksi`], ['Disusun oleh', o.name || '-']].forEach((it, i) => {
+        const x = M + (i % 2) * (CW / 2), yy = 32 + (i >> 1) * 10;
+        txt(it[0].toUpperCase(), x, yy, 7, 'bold', MUT);
+        txt(it[1], x, yy + 4.8, 10.5, 'bold');
+      });
+      y = 55;
+
+      // ===== A. Ringkasan =====
+      if (S.ringkasan) {
+        section('A', 'Ringkasan Keuangan', 100);
+        const net = R.sum.in - R.sum.out, st = R.stats;
+        const cards = [
+          ['PEMASUKAN', rp(R.sum.in), GRN, `${st.cIn} transaksi`],
+          ['PENGELUARAN', rp(R.sum.out), RED, `${st.cOut} transaksi`],
+          ['SELISIH', rp(net), net >= 0 ? PUR : RED, st.ratio === null ? 'Rasio tabungan: -' : 'Rasio tabungan: ' + pctTxt(st.ratio)],
+          ['SALDO AKHIR', rp(R.totals.closing), BLU, 'Per akhir periode']
+        ];
+        const gap = 4, cw = (CW - gap * 3) / 4;
+        ensure(30);
+        cards.forEach((c, i) => {
+          const x = M + i * (cw + gap);
+          doc.setFillColor(249, 247, 255); doc.setDrawColor(...c[2]); doc.setLineWidth(.3);
+          doc.roundedRect(x, y, cw, 22, 2.5, 2.5, 'FD');
+          doc.setFillColor(...c[2]); doc.roundedRect(x, y, 2, 22, 1, 1, 'F');
+          txt(c[0], x + 5, y + 6, 7, 'bold', MUT);
+          txt(c[1], x + 5, y + 13.5, land ? 12 : 10.5, 'bold', c[2]);
+          txt(c[3], x + 5, y + 19, 7, 'normal', MUT);
+        });
+        doc.setLineWidth(.2); y += 28;
+        const lbl = t => t ? `${t.keterangan || t.kategori} (${fmtDate(t.tanggal)})` : '';
+        const kw = land ? 44 : 32;
+        tbl({
+          head: [['Indikator', 'Nilai', 'Indikator', 'Nilai']],
+          body: [
+            ['Jumlah transaksi', `${st.count} (masuk ${st.cIn}, keluar ${st.cOut}, transfer ${st.cTf})`, 'Rata-rata pengeluaran / hari', rp(st.avgOutDay)],
+            ['Rata-rata pemasukan / hari', rp(st.avgInDay), 'Rasio tabungan', st.ratio === null ? '-' : pctTxt(st.ratio)],
+            ['Pemasukan terbesar', st.maxIn ? `${rp(st.maxIn.nominal)} - ${lbl(st.maxIn)}` : '-', 'Pengeluaran terbesar', st.maxOut ? `${rp(st.maxOut.nominal)} - ${lbl(st.maxOut)}` : '-'],
+            ['Hari terboros', st.worstDay ? `${fmtLong(st.worstDay.d)} (${rp(st.worstDay.out)})` : '-', 'Kategori pengeluaran terbesar', st.topCat ? `${st.topCat.kat} (${rp(st.topCat.total)}, ${pctTxt(st.topCat.pct)})` : '-'],
+            ['Hari aktif / lama periode', `${st.activeDays} / ${st.days} hari`, 'Rata-rata nominal / transaksi', rp(st.avgTrx)]
+          ],
+          columnStyles: { 0: { fontStyle: 'bold', textColor: MUT, cellWidth: kw }, 2: { fontStyle: 'bold', textColor: MUT, cellWidth: kw } }
+        });
+      }
+
+      // ===== B. Saldo per rekening =====
+      if (S.saldo) {
+        section('B', 'Saldo per Rekening', 22 + (R.perBank.length + 1) * 8); const T = R.totals;
+        tbl({
+          head: [['Rekening', 'Saldo Awal', 'Pemasukan', 'Pengeluaran', 'Transfer Masuk', 'Transfer Keluar', 'Saldo Akhir']],
+          body: R.perBank.map(x => [x.bank, rp(x.opening), rp(x.masuk), rp(x.keluar), rp(x.tin), rp(x.tout), rp(x.closing)]),
+          foot: [['TOTAL', rp(T.opening), rp(T.masuk), rp(T.keluar), rp(T.tin), rp(T.tout), rp(T.closing)]],
+          right: [1, 2, 3, 4, 5, 6],
+          parse: d => { if (d.section === 'body' && d.column.index === 6) d.cell.styles.fontStyle = 'bold'; }
+        });
+      }
+
+      // ===== C & D. Kategori =====
+      const catTable = (letter, title, C, pal) => {
+        section(letter, title, 22 + (C.rows.length + 1) * 8);
+        if (!C.rows.length) return note('Tidak ada data pada periode ini.');
+        tbl({
+          head: [['Kategori', 'Jml Trx', 'Total', 'Persen', 'Rata-rata / Trx', 'Proporsi']],
+          body: C.rows.map(x => [x.kat, x.n, rp(x.total), pctTxt(x.pct), rp(x.avg), '']),
+          foot: [['TOTAL', C.rows.reduce((s, x) => s + x.n, 0), rp(C.total), '100,0%', '', '']],
+          right: [1, 2, 3, 4], columnStyles: { 5: { cellWidth: land ? 60 : 40 } },
+          didDrawCell: d => {
+            if (d.section !== 'body' || d.column.index !== 5) return;
+            const r = C.rows[d.row.index]; if (!r) return;
+            const x = d.cell.x + 1.5, w = d.cell.width - 3, yy = d.cell.y + d.cell.height / 2 - 1.3;
+            doc.setFillColor(232, 226, 250); doc.roundedRect(x, yy, w, 2.6, 1.3, 1.3, 'F');
+            doc.setFillColor(...pal(d.row.index)); doc.roundedRect(x, yy, Math.max(1.6, w * r.pct), 2.6, 1.3, 1.3, 'F');
+          }
+        });
+      };
+      if (S.kategori) {
+        catTable('C', 'Pengeluaran per Kategori', R.catOut, i => PAL[i % PAL.length]);
+        catTable('D', 'Pemasukan per Kategori', R.catIn, () => GRN);
+      }
+
+      // ===== E & F. Rekap harian / bulanan =====
+      if (S.harian) {
+        section('E', 'Rekap Harian');
+        if (!R.daily.length) note('Tidak ada data.');
+        else {
+          const sm = k => R.daily.reduce((s, x) => s + x[k], 0);
+          tbl({
+            head: [['Tanggal', 'Jml Trx', 'Pemasukan', 'Pengeluaran', 'Transfer', 'Selisih', 'Saldo Kumulatif Periode']],
+            body: R.daily.map(x => [fmtLong(x.d), x.n, rp(x.in), rp(x.out), rp(x.tf), rp(x.in - x.out), rp(x.cum)]),
+            foot: [['TOTAL', sm('n'), rp(sm('in')), rp(sm('out')), rp(sm('tf')), rp(sm('in') - sm('out')), rp(sm('in') - sm('out'))]],
+            right: [1, 2, 3, 4, 5, 6]
+          });
+        }
+      }
+      if (S.bulanan && R.monthly.length > 1) {
+        section('F', 'Rekap Bulanan');
+        tbl({
+          head: [['Bulan', 'Jml Trx', 'Pemasukan', 'Pengeluaran', 'Transfer', 'Selisih', 'Rasio Tabungan']],
+          body: R.monthly.map(x => [fmtMonth(x.m), x.n, rp(x.in), rp(x.out), rp(x.tf), rp(x.in - x.out), x.in > 0 ? pctTxt((x.in - x.out) / x.in) : '-']),
+          right: [1, 2, 3, 4, 5, 6]
+        });
+      }
+
+      // ===== G. Detail transaksi =====
+      if (S.detail) {
+        section('G', 'Detail Transaksi');
+        txt(`Saldo awal periode: ${rp(R.totals.opening)}     |     Saldo akhir periode: ${rp(R.totals.closing)}`, M, y + 2, 8.5, 'bold', MUT); y += 6;
+        const D = R.detail, sm = k => D.reduce((s, x) => s + x[k], 0);
+        const cs = land ? { 0: { cellWidth: 9 }, 1: { cellWidth: 23 }, 2: { cellWidth: 20 }, 3: { cellWidth: 36 }, 4: { cellWidth: 30 }, 6: { cellWidth: 25 }, 7: { cellWidth: 25 }, 8: { cellWidth: 25 }, 9: { cellWidth: 27 } } : {};
+        tbl({
+          head: [['No', 'Tanggal', 'Jenis', 'Rekening', 'Kategori', 'Keterangan', 'Masuk', 'Keluar', 'Transfer', 'Saldo']],
+          body: D.map(x => [x.no, fmtDate(x.d), x.jenis, x.bank, x.kat, x.ket, x.masuk ? rp(x.masuk) : '', x.keluar ? rp(x.keluar) : '', x.tf ? rp(x.tf) : '', rp(x.saldo)]),
+          foot: [['', '', '', '', '', 'TOTAL', rp(sm('masuk')), rp(sm('keluar')), rp(sm('tf')), rp(R.totals.closing)]],
+          right: [6, 7, 8, 9], columnStyles: cs,
+          parse: d => {
+            if (d.section !== 'body') return;
+            if (d.column.index === 6) d.cell.styles.textColor = GRN;
+            if (d.column.index === 7) d.cell.styles.textColor = RED;
+            if (d.column.index === 8) d.cell.styles.textColor = BLU;
+            if (d.column.index === 9) d.cell.styles.fontStyle = 'bold';
+          }
+        });
+      }
+
+      // ===== H. Target tabungan =====
+      if (S.target) {
+        section('H', 'Target Tabungan', 22 + (R.targets.length + 1) * 9);
+        if (!R.targets.length) note('Belum ada target tabungan.');
+        else tbl({
+          head: [['Target', 'Rekening', 'Terkumpul', 'Target Nominal', 'Sisa', 'Progres', 'Tenggat']],
+          body: R.targets.map(x => [x.nama, x.bank, rp(x.got), rp(x.tgt), rp(x.sisa), '', x.tenggat ? fmtDate(x.tenggat) : '-']),
+          right: [2, 3, 4], columnStyles: { 5: { cellWidth: land ? 44 : 34 } },
+          didDrawCell: d => {
+            if (d.section !== 'body' || d.column.index !== 5) return;
+            const r = R.targets[d.row.index]; if (!r) return;
+            const x = d.cell.x + 1.5, w = d.cell.width - 14, yy = d.cell.y + d.cell.height / 2 - 1.3;
+            doc.setFillColor(232, 226, 250); doc.roundedRect(x, yy, w, 2.6, 1.3, 1.3, 'F');
+            doc.setFillColor(...(r.done ? GRN : PUR)); doc.roundedRect(x, yy, Math.max(r.pct > 0 ? 1.6 : 0, w * r.pct), 2.6, 1.3, 1.3, 'F');
+            txt(Math.round(r.pct * 100) + '%', d.cell.x + d.cell.width - 2, yy + 2.3, 7.5, 'bold', r.done ? GRN : INK, { align: 'right' });
+          }
+        });
+      }
+
+      // ===== Tanda tangan =====
+      if (o.sign) {
+        ensure(46); y += 4;
+        const bw = 62, xr = PW - M - bw;
+        txt((o.city ? o.city + ', ' : '') + fmtLong(ymd(new Date())), xr, y, 9);
+        txt('Mengetahui,', M, y + 5, 9);
+        txt('Disusun oleh,', xr, y + 5, 9);
+        doc.setDrawColor(...INK); doc.setLineWidth(.25);
+        doc.line(M, y + 32, M + bw, y + 32); doc.line(xr, y + 32, xr + bw, y + 32);
+        txt(o.name || '(................................)', xr, y + 37, 9.5, 'bold');
+        txt('(................................)', M, y + 37, 9.5, 'bold');
+        y += 42;
+      }
+
+      // ===== Header lanjutan & footer semua halaman =====
+      const n = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= n; i++) {
+        doc.setPage(i);
+        if (i > 1) { stripe(0, 1.6); txt(`Laporan Keuangan Pribadi  |  ${R.periodText}  |  ${R.bankLabel}`, M, 10, 8, 'normal', MUT); }
+        doc.setDrawColor(228, 223, 242); doc.setLineWidth(.2); doc.line(M, PH - 12, PW - M, PH - 12);
+        txt('MyFinance Pride Tracker  |  Dicetak ' + stamp, M, PH - 7.5, 7.5, 'normal', MUT);
+        txt(`Halaman ${i} dari ${n}`, PW - M, PH - 7.5, 7.5, 'normal', MUT, { align: 'right' });
+        stripe(PH - 2, 2);
+      }
+      doc.setProperties({ title: `Laporan Keuangan - ${R.periodText}`, subject: R.bankLabel, author: o.name || 'MyFinance Pride Tracker', creator: 'MyFinance Pride Tracker' });
+      return { doc, filename: `Laporan_Keuangan_${slug(R.periodText)}_${slug(R.bankLabel)}.pdf` };
+    }
+
+    // ---------- EXCEL ----------
+    function makeExcel(o, R = buildReport(o)) {
+      const S = o.sections, wb = XLSX.utils.book_new(), stamp = stampNow();
+      const N = v => ({ t: 'n', v: Math.round(Number(v) || 0), z: '#,##0' });
+      const P = v => ({ t: 'n', v: Number(v) || 0, z: '0.0%' });
+      const F = (f, v, z) => ({ t: 'n', f, v: Number(v) || 0, z: z || '#,##0' });
+      const serial = s => (Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) - Date.UTC(1899, 11, 30)) / 864e5;
+      const DT = s => ({ t: 'n', v: serial(s), z: 'dd mmm yyyy' });
+      const mk = (rows, widths, extra) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map(w => ({ wch: w })); return Object.assign(ws, extra || {}); };
+      const add = (ws, name) => XLSX.utils.book_append_sheet(wb, ws, name);
+      const head = title => [[title], ['Periode', R.periodText, '', 'Rekening', R.bankLabel], []];
+      const merge = (c = 4) => ({ '!merges': [{ s: { r: 0, c: 0 }, e: { r: 0, c } }] });
+
+      // Ringkasan
+      if (S.ringkasan) {
+        const st = R.stats, net = R.sum.in - R.sum.out;
+        const rows = [['LAPORAN KEUANGAN PRIBADI'], ['MyFinance Pride Tracker'], [], ['Periode', R.periodText], ['Rekening', R.bankLabel], ['Dicetak pada', stamp], ['Disusun oleh', o.name || '-'], [], ['RINGKASAN KEUANGAN'], ['Keterangan', 'Nilai']];
+        const r0 = rows.length + 1;
+        rows.push(['Total Pemasukan', N(R.sum.in)], ['Total Pengeluaran', N(R.sum.out)],
+          ['Selisih (Pemasukan - Pengeluaran)', F(`B${r0}-B${r0 + 1}`, net)],
+          ['Total Transfer Antarbank', N(R.sum.tf)], ['Saldo Awal Periode', N(R.totals.opening)], ['Saldo Akhir Periode', N(R.totals.closing)],
+          [], ['STATISTIK'], ['Indikator', 'Nilai', 'Keterangan'],
+          ['Jumlah transaksi', st.count], ['  - Pemasukan', st.cIn], ['  - Pengeluaran', st.cOut], ['  - Transfer', st.cTf],
+          ['Lama periode (hari)', st.days], ['Hari dengan transaksi', st.activeDays],
+          ['Rata-rata pengeluaran / hari', N(st.avgOutDay)], ['Rata-rata pemasukan / hari', N(st.avgInDay)],
+          ['Rasio tabungan', st.ratio === null ? '-' : P(st.ratio)], ['Rata-rata nominal / transaksi', N(st.avgTrx)],
+          ['Pemasukan terbesar', st.maxIn ? N(st.maxIn.nominal) : '-', st.maxIn ? `${st.maxIn.keterangan || st.maxIn.kategori} (${fmtDate(st.maxIn.tanggal)})` : ''],
+          ['Pengeluaran terbesar', st.maxOut ? N(st.maxOut.nominal) : '-', st.maxOut ? `${st.maxOut.keterangan || st.maxOut.kategori} (${fmtDate(st.maxOut.tanggal)})` : ''],
+          ['Hari terboros', st.worstDay ? N(st.worstDay.out) : '-', st.worstDay ? fmtLong(st.worstDay.d) : ''],
+          ['Kategori pengeluaran terbesar', st.topCat ? N(st.topCat.total) : '-', st.topCat ? `${st.topCat.kat} (${pctTxt(st.topCat.pct)})` : '']);
+        add(mk(rows, [38, 22, 48], merge(2)), 'Ringkasan');
+      }
+
+      // Saldo rekening
+      if (S.saldo) {
+        const rows = [...head('SALDO PER REKENING'), ['Rekening', 'Saldo Awal', 'Pemasukan', 'Pengeluaran', 'Transfer Masuk', 'Transfer Keluar', 'Saldo Akhir']];
+        const first = rows.length + 1, last = first + R.perBank.length - 1, T = R.totals;
+        R.perBank.forEach(x => { const r = rows.length + 1; rows.push([x.bank, N(x.opening), N(x.masuk), N(x.keluar), N(x.tin), N(x.tout), F(`B${r}+C${r}-D${r}+E${r}-F${r}`, x.closing)]); });
+        const sum = (c, v) => F(`SUM(${c}${first}:${c}${last})`, v);
+        rows.push(['TOTAL', sum('B', T.opening), sum('C', T.masuk), sum('D', T.keluar), sum('E', T.tin), sum('F', T.tout), sum('G', T.closing)]);
+        add(mk(rows, [20, 17, 17, 17, 17, 17, 17], merge(6)), 'Saldo Rekening');
+      }
+
+      // Per kategori
+      if (S.kategori) {
+        const rows = [...head('RINGKASAN PER KATEGORI')];
+        const block = (title, C) => {
+          rows.push([title]);
+          if (!C.rows.length) { rows.push(['(tidak ada data)'], []); return; }
+          rows.push(['Kategori', 'Jumlah Trx', 'Total', 'Persen', 'Rata-rata / Trx']);
+          const first = rows.length + 1, tot = first + C.rows.length;
+          C.rows.forEach(x => { const r = rows.length + 1; rows.push([x.kat, x.n, N(x.total), F(`C${r}/C$${tot}`, x.pct, '0.0%'), N(x.avg)]); });
+          rows.push(['TOTAL', F(`SUM(B${first}:B${tot - 1})`, C.rows.reduce((s, x) => s + x.n, 0), '0'), F(`SUM(C${first}:C${tot - 1})`, C.total), P(1), '']);
+          rows.push([]);
+        };
+        block('PENGELUARAN PER KATEGORI', R.catOut); block('PEMASUKAN PER KATEGORI', R.catIn);
+        add(mk(rows, [28, 13, 18, 11, 18], merge(4)), 'Per Kategori');
+      }
+
+      // Rekap harian
+      if (S.harian && R.daily.length) {
+        const rows = [...head('REKAP HARIAN'), ['Tanggal', 'Jml Trx', 'Pemasukan', 'Pengeluaran', 'Transfer', 'Selisih', 'Saldo Kumulatif Periode']];
+        const first = rows.length + 1, last = first + R.daily.length - 1;
+        R.daily.forEach((x, i) => { const r = first + i; rows.push([DT(x.d), x.n, N(x.in), N(x.out), N(x.tf), F(`C${r}-D${r}`, x.in - x.out), F(i === 0 ? `F${r}` : `G${r - 1}+F${r}`, x.cum)]); });
+        const sm = k => R.daily.reduce((s, x) => s + x[k], 0), sum = (c, v, z) => F(`SUM(${c}${first}:${c}${last})`, v, z);
+        rows.push(['TOTAL', sum('B', sm('n'), '0'), sum('C', sm('in')), sum('D', sm('out')), sum('E', sm('tf')), sum('F', sm('in') - sm('out')), '']);
+        add(mk(rows, [16, 10, 16, 16, 16, 16, 20], merge(6)), 'Rekap Harian');
+      }
+
+      // Rekap bulanan
+      if (S.bulanan && R.monthly.length > 1) {
+        const rows = [...head('REKAP BULANAN'), ['Bulan', 'Jml Trx', 'Pemasukan', 'Pengeluaran', 'Transfer', 'Selisih', 'Rasio Tabungan']];
+        const first = rows.length + 1, last = first + R.monthly.length - 1;
+        R.monthly.forEach((x, i) => { const r = first + i; rows.push([fmtMonth(x.m), x.n, N(x.in), N(x.out), N(x.tf), F(`C${r}-D${r}`, x.in - x.out), F(`IF(C${r}>0,(C${r}-D${r})/C${r},0)`, x.in > 0 ? (x.in - x.out) / x.in : 0, '0.0%')]); });
+        const sm = k => R.monthly.reduce((s, x) => s + x[k], 0), sum = (c, v, z) => F(`SUM(${c}${first}:${c}${last})`, v, z);
+        rows.push(['TOTAL', sum('B', sm('n'), '0'), sum('C', sm('in')), sum('D', sm('out')), sum('E', sm('tf')), sum('F', sm('in') - sm('out')), '']);
+        add(mk(rows, [18, 10, 16, 16, 16, 16, 16], merge(6)), 'Rekap Bulanan');
+      }
+
+      // Detail transaksi
+      if (S.detail && R.detail.length) {
+        const rows = [['DETAIL TRANSAKSI'], ['Saldo Awal Periode', N(R.totals.opening), '', 'Periode', R.periodText, '', 'Rekening', R.bankLabel], [],
+          ['No', 'Tanggal', 'Jenis', 'Rekening', 'Kategori', 'Keterangan', 'Masuk', 'Keluar', 'Transfer', 'Saldo']];
+        const first = rows.length + 1, last = first + R.detail.length - 1;
+        R.detail.forEach((x, i) => {
+          const r = first + i;
+          rows.push([x.no, DT(x.d), x.jenis, x.bank, x.kat, x.ket, x.masuk ? N(x.masuk) : null, x.keluar ? N(x.keluar) : null, x.tf ? N(x.tf) : null,
+            F(i === 0 ? `$B$2+G${r}-H${r}` : `J${r - 1}+G${r}-H${r}`, x.saldo)]);
+        });
+        const D = R.detail, sm = k => D.reduce((s, x) => s + x[k], 0), sum = (c, v) => F(`SUM(${c}${first}:${c}${last})`, v);
+        rows.push(['', '', '', '', '', 'TOTAL', sum('G', sm('masuk')), sum('H', sm('keluar')), sum('I', sm('tf')), F(`J${last}`, R.totals.closing)]);
+        add(mk(rows, [6, 13, 12, 24, 22, 40, 15, 15, 15, 17], { '!autofilter': { ref: `A4:J${last}` } }), 'Detail Transaksi');
+      }
+
+      // Target tabungan
+      if (S.target && R.targets.length) {
+        const rows = [...head('TARGET TABUNGAN'), ['Target', 'Rekening', 'Terkumpul', 'Target Nominal', 'Sisa', 'Progres', 'Tenggat', 'Status']];
+        R.targets.forEach(x => { const r = rows.length + 1; rows.push([x.nama, x.bank, N(x.got), N(x.tgt), F(`MAX(D${r}-C${r},0)`, x.sisa), F(`IF(D${r}>0,MIN(C${r}/D${r},1),0)`, x.pct, '0.0%'), x.tenggat ? fmtDate(x.tenggat) : '-', x.done ? 'Tercapai' : 'Berjalan']); });
+        add(mk(rows, [26, 14, 16, 16, 16, 11, 14, 12], merge(7)), 'Target Tabungan');
+      }
+
+      if (!wb.SheetNames.length) add(mk([['Tidak ada data untuk bagian yang dipilih.']], [44]), 'Laporan');
+      return { wb, filename: `Laporan_Keuangan_${slug(R.periodText)}_${slug(R.bankLabel)}.xlsx` };
+    }
+
+    // ---------- Tampilan detail di halaman Laporan ----------
+    function renderLaporanDetail() {
+      const R = buildReport({ month: $('filterMonth').value, bank: 'ALL' }), st = R.stats;
+      const G = { p: 'linear-gradient(135deg,#a66bff,#ff6bd6)', o: 'linear-gradient(135deg,#ff9f43,#ff4d6d)', g: 'linear-gradient(135deg,#2ee59d,#4da8ff)', b: 'linear-gradient(135deg,#4da8ff,#a66bff)', r: 'linear-gradient(135deg,#ff4d6d,#ff6bd6)' };
+      const card = (ic, grad, k, v, sub, i) => `<div class="stat rise" style="--i:${i}"><span class="ic" style="background:${grad}"><i class="fa-solid ${ic}"></i></span><div class="min-w-0"><p class="k">${k}</p><p class="v truncate">${v}</p>${sub ? `<p class="s truncate">${sub}</p>` : ''}</div></div>`;
+      const sub = t => t ? esc((t.keterangan || t.kategori) + ' - ' + fmtDate(t.tanggal)) : '';
+      $('statGrid').innerHTML = [
+        card('fa-receipt', G.p, 'Transaksi', `${st.count} transaksi`, `Masuk ${st.cIn} / Keluar ${st.cOut} / Transfer ${st.cTf}`, 0),
+        card('fa-calendar-day', G.o, 'Rata-rata Keluar / Hari', rp(st.avgOutDay), `${st.activeDays} dari ${st.days} hari ada transaksi`, 1),
+        card('fa-piggy-bank', G.g, 'Rasio Tabungan', st.ratio === null ? '-' : pctTxt(st.ratio), 'Selisih dibanding pemasukan', 2),
+        card('fa-calculator', G.b, 'Rata-rata / Transaksi', rp(st.avgTrx), 'Pemasukan & pengeluaran', 3),
+        card('fa-arrow-trend-up', G.g, 'Pemasukan Terbesar', st.maxIn ? rp(st.maxIn.nominal) : '-', sub(st.maxIn), 4),
+        card('fa-arrow-trend-down', G.r, 'Pengeluaran Terbesar', st.maxOut ? rp(st.maxOut.nominal) : '-', sub(st.maxOut), 5),
+        card('fa-fire', G.o, 'Hari Terboros', st.worstDay ? fmtDate(st.worstDay.d) : '-', st.worstDay ? rp(st.worstDay.out) : '', 6),
+        card('fa-tags', G.p, 'Kategori Terbesar', st.topCat ? esc(st.topCat.kat) : '-', st.topCat ? `${rp(st.topCat.total)} (${pctTxt(st.topCat.pct)})` : '', 7)
+      ].join('');
+      const c = v => `<td class="text-right whitespace-nowrap${v < 0 ? ' neg' : ''}">${rp(v)}</td>`;
+      $('bankSumBody').innerHTML = R.perBank.map(x => `<tr><td class="font-bold whitespace-nowrap">${dotHtml(x.bank)}${esc(x.bank)}</td>${c(x.opening)}${c(x.masuk)}${c(x.keluar)}${c(x.tin)}${c(x.tout)}<td class="text-right font-extrabold whitespace-nowrap${x.closing < 0 ? ' neg' : ''}">${rp(x.closing)}</td></tr>`).join('');
+      const T = R.totals;
+      $('bankSumFoot').innerHTML = `<tr><td>TOTAL</td>${c(T.opening)}${c(T.masuk)}${c(T.keluar)}${c(T.tin)}${c(T.tout)}${c(T.closing)}</tr>`;
+    }
+
+    // ---------- Modal Laporan ----------
+    let rpFmt = 'pdf';
+    function setRpFmt(f) {
+      rpFmt = f;
+      document.querySelectorAll('.rseg-b').forEach(b => b.classList.toggle('on', b.dataset.v === f));
+      const th = $('rpThumb'), k = f === 'pdf' ? 'Pengeluaran' : 'Pemasukan';
+      th.style.transform = `translateX(${f === 'pdf' ? 0 : 100}%)`; th.style.background = JENIS_BG[k]; th.style.boxShadow = `0 8px 22px -6px ${JENIS_GLOW[k]}`;
+      $('rp-orient-wrap').classList.toggle('off', f !== 'pdf'); $('rp-sign-wrap').classList.toggle('off', f !== 'pdf');
+    }
+    document.querySelectorAll('.rseg-b').forEach(b => b.addEventListener('click', () => setRpFmt(b.dataset.v)));
+    function updateRpPeriod() { $('rp-period').textContent = periodText({ month: $('filterMonth').value, from: $('rp-from').value, to: $('rp-to').value }); }
+    function openReport(fmt) {
+      setRpFmt(fmt || 'pdf'); setSelect('rp-bank', $('filterBank').value || 'ALL');
+      setPicker('rp-from', ''); setPicker('rp-to', '');
+      $('rp-name').value = store.get('mf-rp-name') || ''; $('rp-city').value = store.get('mf-rp-city') || '';
+      updateRpPeriod(); openModal('reportModal');
+    }
+    function closeReport() { $('reportModal').classList.remove('open'); }
+    function exportExcel() { openReport('xlsx'); }
+    function exportPDF() { openReport('pdf'); }
+
+    $('rpGo').addEventListener('click', () => {
+      const btn = $('rpGo'), sec = {};
+      ['ringkasan', 'saldo', 'kategori', 'harian', 'bulanan', 'detail', 'target'].forEach(k => { sec[k] = $('rp-s-' + k).checked; });
+      if (!Object.values(sec).some(Boolean)) return toast('Pilih minimal satu bagian laporan', 'error');
+      const o = { month: $('filterMonth').value, from: $('rp-from').value, to: $('rp-to').value, bank: $('rp-bank').value, orientation: $('rp-orient').value, sections: sec, name: $('rp-name').value.trim(), city: $('rp-city').value.trim(), sign: $('rp-sign').checked };
+      if (o.from && o.to && o.from > o.to) return flag($('rp-to')._btn, 'Tanggal akhir harus setelah tanggal awal');
+      const R = buildReport(o);
+      if (!R.txs.length) return toast('Tidak ada transaksi pada periode/filter ini.', 'error');
+      store.set('mf-rp-name', o.name); store.set('mf-rp-city', o.city);
+      setBusy(btn, true, 'Membuat...');
+      setTimeout(() => {
+        try {
+          if (rpFmt === 'pdf') { const r = makePDF(o, R); r.doc.save(r.filename); }
+          else { const r = makeExcel(o, R); XLSX.writeFile(r.wb, r.filename); }
+          setBusy(btn, false); closeReport(); toast(`Laporan ${rpFmt === 'pdf' ? 'PDF' : 'Excel'} berhasil dibuat`, 'success');
+        } catch (e) { console.error(e); setBusy(btn, false); toast('Gagal membuat laporan.', 'error'); }
+      }, 80);
+    });
 
     // ==========================================
     // EFEK VISUAL & INTERAKSI
@@ -1547,11 +2112,6 @@
     showView(location.hash.slice(1) || 'dashboard');
     document.fonts && document.fonts.ready && document.fonts.ready.then(placeInd);
     fetchData();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-    }
   </script>
 </body>
 </html>
